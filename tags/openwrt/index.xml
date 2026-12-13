@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Openwrt on Dahi — 開源技術與雲端基礎設施</title><link>https://dahi.icu/tags/openwrt/</link><description>Recent content in Openwrt on Dahi — 開源技術與雲端基礎設施</description><generator>Hugo -- gohugo.io</generator><language>zh-TW</language><copyright>© 2026 Dahi</copyright><lastBuildDate>Thu, 01 Aug 2024 10:25:04 +0000</lastBuildDate><atom:link href="https://dahi.icu/tags/openwrt/index.xml" rel="self" type="application/rss+xml"/><item><title>OpenWrt 上 Cloudflare DDNS 设置步骤教学</title><link>https://dahi.icu/posts/openwrt-cf-ddns/</link><pubDate>Thu, 01 Aug 2024 10:25:04 +0000</pubDate><guid>https://dahi.icu/posts/openwrt-cf-ddns/</guid><description>&lt;h2 class="relative group"&gt;📌 Cloudflare DDNS 设置步骤
+ &lt;div id="-cloudflare-ddns-设置步骤" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#-cloudflare-ddns-%e8%ae%be%e7%bd%ae%e6%ad%a5%e9%aa%a4" aria-label="定位點"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h2&gt;
+
+&lt;h3 class="relative group"&gt;1. 检查 DDNS 服务是否支持 Cloudflare
+ &lt;div id="1-检查-ddns-服务是否支持-cloudflare" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#1-%e6%a3%80%e6%9f%a5-ddns-%e6%9c%8d%e5%8a%a1%e6%98%af%e5%90%a6%e6%94%af%e6%8c%81-cloudflare" aria-label="定位點"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h3&gt;
+&lt;p&gt;在 OpenWrt 的 DDNS 设置中，确认是否有「cloudflare.com-v4」选项：&lt;/p&gt;</description></item><item><title>小米路由器4A千兆版最新款（r4av2）Openwrt 刷入教程</title><link>https://dahi.icu/posts/mi-r4av2-openwrt-flash/</link><pubDate>Fri, 19 May 2023 01:25:04 +0000</pubDate><guid>https://dahi.icu/posts/mi-r4av2-openwrt-flash/</guid><description>&lt;h3 class="relative group"&gt;&lt;strong&gt;2023 小米路由器 4A 千兆版 (r4av2) OpenWrt 刷机完整教程&lt;/strong&gt;
+ &lt;div id="2023-小米路由器-4a-千兆版-r4av2-openwrt-刷机完整教程" class="anchor"&gt;&lt;/div&gt;
+ 
+ &lt;span
+ class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none"&gt;
+ &lt;a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#2023-%e5%b0%8f%e7%b1%b3%e8%b7%af%e7%94%b1%e5%99%a8-4a-%e5%8d%83%e5%85%86%e7%89%88-r4av2-openwrt-%e5%88%b7%e6%9c%ba%e5%ae%8c%e6%95%b4%e6%95%99%e7%a8%8b" aria-label="定位點"&gt;#&lt;/a&gt;
+ &lt;/span&gt;
+ 
+&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;⚠️ 注意：本教程适用于硬件版本 r4av2（固件版本 2.30.x），与旧版 r4a/r3gv2 不兼容！&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>
