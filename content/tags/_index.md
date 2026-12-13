@@ -1,5 +1,5 @@
 ---
-title: タグ
+title: 標籤
 ---
-See them all.
+依主題瀏覽所有文章。
 ---

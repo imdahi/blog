@@ -2,7 +2,12 @@
   "name": "blowfi",
   "private": true,
   "scripts": {
-    "tomodachi": "node pu.js"
+    "tomodachi": "node pu.js",
+    "foot": "node projects/foot/build.mjs",
+    "social-card": "node scripts/social-card.mjs",
+    "prebuild": "node projects/foot/build.mjs",
+    "server": "hugo server -D",
+    "build": "hugo --gc --minify --cleanDestinationDir"
   },
   "dependencies": {
     "axios": "^1.7.0",

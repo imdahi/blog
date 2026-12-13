@@ -1,22 +1,40 @@
-﻿<p class="text-xs text-neutral-500 dark:text-neutral-400">Dahi, All rights reserved.</p>
-<p class="text-xs text-neutral-500 dark:text-neutral-400" id="site-stats"></p>
-<script defer src="https://p.yu.ac.cn/assets/js/general-foot.js" crossorigin="anonymous"></script>
-<p id="api-data" class="text-xs text-neutral-500 dark:text-neutral-400">少女祈祷中...</p>
-<p class="text-xs text-neutral-500 dark:text-neutral-400">序幕展開<span id="htmer_time"></span></p>
+{{- /*
+  Footer widgets. Rendered once (partialCached without a variant), so keep every
+  value site-wide: per-page numbers are rendered by the theme's meta/views.html.
+
+  Labels here are written in the authored language (traditional) and converted on
+  /zh-sg/ pages by assets/js/s2t.js.
+*/ -}}
+{{- $u := site.Params.umamiStats | default dict -}}
+{{- $statsOn := and ($u.enable | default false) (ne ($u.shareId | default "") "") -}}
+<p class="text-xs text-neutral-500 dark:text-neutral-400">
+  <span class="opacity-60">序幕展開</span>
+  <span id="htmer_time">—</span>
+  <span class="opacity-40">&nbsp;·&nbsp;</span>
+  <span class="opacity-60">累計瀏覽</span>
+  {{- if $statsOn }}
+    <span data-site-total class="animate-pulse text-transparent bg-neutral-300 dark:bg-neutral-400 rounded-full inline-block max-h-3 align-middle select-none">loading</span>
+  {{- else }}
+    <span class="text-neutral-400">—</span>
+  {{- end }}
+</p>
+<div class="text-xs text-neutral-500 dark:text-neutral-400" id="api-data">—</div>
+
+<p class="text-xs text-neutral-500 dark:text-neutral-400" id="s2t-toggle" data-s2t-skip>
+  <span data-s2t="hant" data-s2t-skip class="cursor-pointer transition-colors hover:text-primary-500 font-semibold" aria-current="true">繁體</span>
+  <span class="text-neutral-400">&nbsp;|&nbsp;</span>
+  <span data-s2t="hans" data-s2t-skip class="cursor-pointer transition-colors hover:text-primary-500" aria-current="false">简体</span>
+</p>
+
+<p class="text-xs text-neutral-500 dark:text-neutral-400" id="sponsors">
+  本站點及其附屬網路服務由
+  <a href="https://vps.town/" target="_blank" rel="noopener" class="hover:underline hover:decoration-primary-400 hover:text-primary-500 font-semibold">VPS.Town</a>
+  提供贊助。
+</p>
 
 <p class="text-xs text-neutral-500 dark:text-neutral-400">
-  <span id="s2t-toggle" class="inline-flex">
-    <span data-s2t="hant" class="cursor-pointer transition-colors hover:text-primary-500 font-semibold">繁體</span>
-    <span class="text-neutral-400">&nbsp;|&nbsp;</span>
-    <span data-s2t="hans" class="cursor-pointer transition-colors hover:text-primary-500">简体</span>
-  </span>
+  萌號 <a href="https://icp.gov.moe/?keyword=20252033" target="_blank" rel="noopener">20252033</a>
+  <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500" href="https://icp.gov.moe/?keyword=20252033" target="_blank" rel="noopener">查詢</a>
+  <span class="opacity-40">&nbsp;·&nbsp;</span>
+  原始碼位於 <a href="https://github.com/dahisea/blowfi" target="_blank" rel="noopener">GitHub</a>
 </p>
-
-<!-- Sponsors Section -->
-<p class="text-xs text-neutral-500 dark:text-neutral-400" id="sponsors">
-  <a href="https://vps.town/" target="_blank"><img src="https://vps.town/static/images/sponsor.png" alt="sponsor" style="height: 60px"></a>
-  本站点及其附属网络服务内容由 <a href="https://vps.town/" target="_blank" class="hover:underline hover:decoration-primary-400 hover:text-primary-500 font-semibold">VPS.Town</a> 提供赞助。
-</p>
-
-<p class="text-xs text-neutral-500 dark:text-neutral-400">萌号 : <a href="https://icp.gov.moe/?keyword=20252033" target="_blank">20252033</a> <a class="hover:underline hover:decoration-primary-400 hover:text-primary-500" href="https://icp.gov.moe/?keyword=20252033" target="_blank">查询</a></p>
-<p class="text-xs text-neutral-500 dark:text-neutral-400">本网站代码已开源于 <a href="https://github.com/dahisea/blowfi" target="_blank">GitHub</a></p>

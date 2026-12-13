@@ -1,6 +1,6 @@
 ---
-title: "記事"
-description: "Linux、Cloudflare、OpenWrt、DNS 优化与开源基础设施技术文章汇总"
+title: "文章"
+description: "Linux、Cloudflare、OpenWrt、DNS 調校與開源基礎設施技術文章彙整"
 
 cascade:
   showDate: true

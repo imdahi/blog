@@ -22,6 +22,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Install Hugo
         run: |
           wget -qO "$RUNNER_TEMP/hugo.deb" \
@@ -32,7 +37,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /home/runner/.cache/hugo
-          key: ${{ runner.os }}-hugo-${{ hashFiles('go.mod') }}
+          key: ${{ runner.os }}-hugo-${{ hashFiles('go.mod', 'go.sum', 'config/_default/module.toml') }}
 
       - name: Prebuild
         run: bash scripts/prebuild.sh
@@ -40,7 +45,7 @@ jobs:
       - name: Build
         env:
           HUGO_ENV: production
-        run: hugo --gc --minify
+        run: hugo --gc --minify --cleanDestinationDir
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4

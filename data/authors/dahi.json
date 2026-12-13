@@ -1,8 +1,9 @@
 {
     "name": "Dahi",
-    "image" : "https://p.yu.ac.cn/avatar.png",
-    "bio": "?",
+    "image": "https://p.yu.ac.cn/avatar.png",
+    "bio": "Cloudflare, DNS & Infrastructure Engineer",
     "social": [
-        { "github": "https://github.com/dahisea" }
+        { "github": "https://github.com/dahisea" },
+        { "telegram": "https://t.me/Unit_O" }
     ]
 }

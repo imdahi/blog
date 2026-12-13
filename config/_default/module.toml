@@ -1,4 +1,13 @@
+# Theme installed as a Hugo module.
+# Docs: https://blowfish.page/docs/installation/#install-using-hugo
+#
+# Keys in this file are already inside the module namespace (imports, mounts,
+# hugoVersion) — do not prefix them with `module.`.
+# No `max` in hugoVersion: an upper bound makes every Hugo upgrade fail before
+# the theme gets a chance to run.
+[[imports]]
+  path = "github.com/nunocoracao/blowfish/v2"
+
 [hugoVersion]
   extended = true
   min = "0.158.0"
-  max = "0.161.1"

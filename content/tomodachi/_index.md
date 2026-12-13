@@ -1,7 +1,7 @@
-﻿---
-title: "友人"
+---
+title: "友站"
 draft: false
-description: "一些朋友"
+description: "一些長期交流的技術朋友與站點"
 slug: "tomodachi"
 tags: ["friends"]
 showDate: false

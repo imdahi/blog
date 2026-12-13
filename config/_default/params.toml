@@ -1,49 +1,46 @@
 # -- Theme Options --
-# These options control how the theme functions and allow you to
-# customise the display of your website.
-#
-# Refer to the theme docs for more details about each of these parameters.
+# Refer to the theme docs for the full parameter list:
 # https://blowfish.page/docs/configuration/#theme-parameters
+#
+# Only parameters that Blowfish (v2.103.0) actually reads are kept here; dead
+# keys were removed so a failing option can't hide behind a config that "looks"
+# set.
 
-colorScheme = "Slate"
+colorScheme = "slate" # assets/css/schemes/*.css — blowfish, avocado, ocean, slate, …
 defaultAppearance = "light" # valid options: light or dark
 autoSwitchAppearance = true
 
 enableSearch = true
 enableCodeCopy = true
 mainSections = ["posts"]
-# robots = ""
+
 disableImageZoom = false
 disableImageOptimization = false
 disableTextInHeader = false
-hotlinkFeatureImage = true
-fingerprintAlgorithm = "sha512"
+hotlinkFeatureImage = true # link remote feature images instead of downloading them
+fingerprintAlgorithm = "sha512" # sha512 (default), sha384, sha256
+imagePosition = "50% 50%" # object-position for the default hero/background image
 
-keywords = ["Linux", "Cloudflare", "OpenWrt", "DNS", "CDN", "WAF", "基础设施", "网络优化", "技术博客", "开源", "网络"]
+keywords = ["Linux", "Cloudflare", "OpenWrt", "DNS", "CDN", "WAF", "網路調校", "基礎設施", "技術部落格", "開源"]
 
 defaultBackgroundImage = "https://www.loliapi.com/acg/pe/"
 defaultFeaturedImage = "https://www.loliapi.com/acg/pc/"
-defaultSocialImage = "https://img3.tapimg.com/avatars/etag/FrXPfpRN0pwF5SuiQ7MIPO3BXdkK.png"
+defaultSocialImage = "images/social-card.png" # assets/ — regenerate with scripts/social-card.mjs
 
 highlightCurrentMenuArea = true
 smartTOC = true
-# smartTOCHideUnfocusedChildren = true
 
+# Blowfish reads metaDescriptionOrder from here; everything else about SEO comes
+# from Hugo's built-in opengraph/twitter templates (see [social] below).
 [seo]
-  metaDescriptionOrder = ["summary", "description", "site"]
-  og_locale = "zh_TW"
-  og_image = "/images/social-card.png"
-  twitter_card = "summary_large_image"
-  twitter_site = "@dahisea"
-  twitter_creator = "@dahisea"
-  schema_type = "Blog"
-  schema_author = "Dahi"
-  schema_publisher = "Dahi"
-  schema_logo = "/images/social-card.png"
-  schema_image = "/images/social-card.png"
+  metaDescriptionOrder = ["description", "summary", "site"]
+
+# Used by Hugo's internal twitter_cards template (`@` is added automatically).
+[social]
+  twitter = "dahisea"
 
 [header]
-  layout = "fixed" # valid options: basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur
+  layout = "fixed" # basic, fixed, fixed-fill, fixed-fill-blur, fixed-gradient
 
 [footer]
   showMenu = true
@@ -53,9 +50,11 @@ smartTOC = true
   showScrollToTop = true
 
 [homepage]
-  layout = "background"
+  layout = "background" # page, profile, hero, card, background, custom
   showRecent = true
   showRecentItems = 8
+  showMoreLink = true
+  showMoreLinkDest = "posts"
   cardView = true
   cardViewScreenWidth = false
   layoutBackgroundBlur = false
@@ -69,15 +68,20 @@ smartTOC = true
   showAuthor = false
   showAuthorBottom = true
   showHero = true
-  heroStyle = "background" # valid options: basic, big, background, thumbAndBackground
-  layoutBackgroundBlur = true # only used when heroStyle equals background or thumbAndBackground
-  layoutBackgroundHeaderSpace = true # only used when heroStyle equals background
+  heroStyle = "background" # basic, big, background, thumbAndBackground
+  layoutBackgroundBlur = true
+  layoutBackgroundHeaderSpace = true
   showBreadcrumbs = true
   showRelatedContent = false
   relatedContentLimit = 3
-  sharingLinks = [ "linkedin", "twitter", "bluesky", "reddit", "pinterest", "facebook", "email", "whatsapp", "telegram"]
+  showReadingTime = true
+  showWordCount = false
+  showTaxonomies = true
+  showHeadingAnchors = true
+  showPagination = true
   showZenMode = true
   showComments = true
+  sharingLinks = ["linkedin", "twitter", "bluesky", "reddit", "pinterest", "facebook", "email", "whatsapp", "telegram"]
 
 [list]
   showHero = true
@@ -96,13 +100,14 @@ smartTOC = true
   cardViewScreenWidth = false
   constrainItemsWidth = false
 
+# Consumed by the theme's layouts/_default/sitemap.xml
 [sitemap]
   excludedKinds = ["taxonomy", "term"]
 
 [taxonomy]
   showTermCount = true
   showHero = true
-  heroStyle = "background" # valid options: basic, big, background, thumbAndBackground
+  heroStyle = "background"
   showBreadcrumbs = true
   showViews = true
   showLikes = false
@@ -111,7 +116,7 @@ smartTOC = true
 
 [term]
   showHero = true
-  heroStyle = "background" # valid options: basic, big, background, thumbAndBackground
+  heroStyle = "background"
   showBreadcrumbs = true
   showViews = true
   showLikes = false
@@ -120,39 +125,77 @@ smartTOC = true
   cardView = false
   cardViewScreenWidth = false
 
+# -- Analytics --
+#
+# Umami Cloud (官方托管版)。Tracker 由主题 partial 输出，Cloud 的 script.js
+# 仍在 https://cloud.umami.is/script.js，不需要 data-host-url。
+#
+# 填两个值就能全部点亮：
+#   1. websiteid  ← Cloud 控制台 → 网站 → Settings → Website ID（UUID）
+#   2. [umamiStats] shareId ← 同一页的 Share 分享链接末尾那段 ID
+# 没填时全站不加载统计脚本，浏览数位置显示「—」，不会出现假骨架。
+[umamiAnalytics]
+  websiteid = "74f81639-1668-4346-9475-ed89658d59e0" # Cloud: analytics/us/websites/<id>
+  domain = "cloud.umami.is"
+  dataDomains = "dahi.icu,www.dahi.icu" # 预览域名不计入
+  # scriptName = "script.js"
+  doNotTrack = false
+  enableTrackEvent = true # 额外发 `<og:type>:view` 自定义事件
+  # 旧自架实例（umami.yu.ac.cn）已下线；GTM 容器里那条注入它的 Umami 标签也已移除
+  # （2026-12-14 核对发布版容器：无 umami/yu.ac.cn 字样）。现在只有本文件的 tracker 生效。
+
+# 只读统计（assets/js/umami.js，走分享链接，不需要 API key）。
+#
+# Cloud 的 API 在 /analytics/<region>/api（region 目前有 us、eu 两个，
+# 实测两边 heartbeat 都通）；自架实例则在 /api。region 留空时直接用 apiPath。
+[umamiStats]
+  enable = true
+  apiVersion = "v3" # v3 = 现行 Umami；v2 仅留给老自架实例
+  baseUrl = "https://cloud.umami.is"
+  region = "us" # us | eu；自架请留空并设 apiPath = "/api"
+  apiPath = "" # 留空时按 region 推导；region 也空则用 "/api"
+  shareId = "sJX1qdaaqpPUG6OD" # https://cloud.umami.is/share/sJX1qdaaqpPUG6OD
+  mapLimit = 500 # 列表页一次 /metrics 取多少行
+  cacheMinutes = 10 # 单篇浏览数在 sessionStorage 的存活时间
+  shareMinutes = 30 # 分享 token 的存活时间
+  timeout = 5000
+
+# Footer widgets (assets/js/foot.js, API in projects/foot).
+[footApi]
+  enable = true
+  start = "2024-08-14T15:55:55Z" # uptime counter origin
+  whour = "https://capi.dahi.eu.org/whour" # visitor card endpoint
+  timeout = 5000
+
+# 繁簡 conversion engine (assets/js/s2t.js).
+[s2t]
+  enable = true
+  hantLang = "zh-TW"
+  hansLang = "zh-SG"
+  hansPrefix = "zh-sg"
+
+[advertisement]
+  adsense = "ca-pub-3758644447684310"
+
+[verification]
+  # google = ""
+  # bing = ""
+  # pinterest = ""
+  # yandex = ""
+  # fediverse = ""
+
 [firebase]
-  # apiKey = "XXXXXX"
-  # authDomain = "XXXXXX"
-  # projectId = "XXXXXX"
-  # storageBucket = "XXXXXX"
-  # messagingSenderId = "XXXXXX"
-  # appId = "XXXXXX"
-  # measurementId = "XXXXXX"
+  # apiKey = ""
+  # authDomain = ""
+  # projectId = ""
+  # storageBucket = ""
+  # messagingSenderId = ""
+  # appId = ""
+  # measurementId = ""
 
 [fathomAnalytics]
   # site = "ABC12345"
   # domain = "llama.yoursite.com"
-
-[umamiAnalytics]
-  websiteid = "Bt6ztPDMbLPhQklO"
-  domain = "umami.yu.ac.cn"
-  # dataDomains = "dahi.icu"
-  # scriptName = "script.js"
-  # doNotTrack = false
-  # enableTrackEvent = true
-
-[umamiStats]
-  enable = true
-  apiVersion = "v2"
-  baseUrl = "https://umami.yu.ac.cn"
-  shareId = "Bt6ztPDMbLPhQklO"
-  timezone = "Asia/Macau"
-  # v3 only: region prefix (e.g. "us" or "eu" → /analytics/us/api/...)
-  region = ""
-  # multi-language view summing across zh-TW (default) and zh-SG URLs
-  autoSumLanguages = true
-  defaultLanguage = "zh-TW"
-  languages = ["zh-SG"]
 
 [selineAnalytics]
   # token = ""
@@ -162,18 +205,8 @@ smartTOC = true
   # globalWidget = false
   # globalWidgetMessage = ""
   # globalWidgetColor = "#FFDD00"
-  # globalWidgetPosition = "Right"
+  # globalWidgetPosition = "right"
 
 [rssnext]
   # feedId = ""
   # userId = ""
-
-[advertisement]
-  adsense = "ca-pub-3758644447684310"
-
-[verification]
-  # google = "YOUR_GOOGLE_SEARCH_CONSOLE_CODE"
-  # bing = "YOUR_BING_WEBMASTER_CODE"
-  # baidu = "YOUR_BAIDU_VERIFICATION_CODE"
-  # yandex = "YOUR_YANDEX_CODE"
-  # pinterest = "YOUR_PINTEREST_CODE"

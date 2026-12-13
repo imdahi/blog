@@ -1,17 +1,19 @@
-# -- Main menu (Simplified Chinese) --
+# 主菜单（简体 / 大陆用词）
+# 可用字段：name、pageRef、page、url、title、pre、weight
+# 数字越小越靠前。
 
 [[main]]
-  name = "Article"
+  name = "文章"
   pageRef = "posts"
   weight = 40
 
 [[main]]
-  name = "Tomo"
+  name = "友链"
   pageRef = "tomodachi"
   weight = 200
 
 [[main]]
-  name = "About"
+  name = "准则"
   pageRef = "about"
   weight = 300
 
@@ -27,12 +29,14 @@
   url = "https://t.me/Unit_O"
   weight = 450
 
- [[footer]]
-   name = "TAG"
-   pageRef = "tags"
-   weight = 10
+# 页脚菜单，显示在版权行之前。
 
- [[footer]]
-   name = "DNS"
-   pageRef = "dns"
-   weight = 20
+[[footer]]
+  name = "标签"
+  pageRef = "tags"
+  weight = 10
+
+[[footer]]
+  name = "DNS"
+  pageRef = "dns"
+  weight = 20

@@ -1,23 +1,63 @@
-{{ if .IsTranslated }}
-  <div class="translation nested-menu">
-    <button class="cursor-pointer flex items-center">
+{{- /*
+  Language menu.
+
+  Rendered for every page (the theme only shows it when .IsTranslated, which hid
+  the switcher on untranslated pages). Marked [data-s2t-skip] so the 繁簡 engine
+  never rewrites the labels, and the current language is highlighted so the menu
+  matches the footer toggle.
+
+  Uses hugo.Sites (the 0.156+ replacement for the deprecated site.Languages).
+*/ -}}
+{{- $sites := hugo.Sites -}}
+{{- $all := .AllTranslations -}}
+{{- $current := .Language.Lang -}}
+{{- if gt (len $sites) 1 -}}
+  <div class="translation nested-menu" data-s2t-skip>
+    <button
+      type="button"
+      class="cursor-pointer flex items-center"
+      aria-haspopup="menu"
+      aria-expanded="false">
       <span class="me-1">
         {{ partial "icon.html" "language" }}
       </span>
       <span class="text-sm font-medium bf-icon-color-hover" title="{{ .Title }}">
-        {{- .Language.Params.displayName | default (i18n "global.language") | markdownify -}}
+        {{- .Language.Params.displayName | default .Language.Label | markdownify -}}
       </span>
     </button>
     <ul class="menuhide">
       <li class="rounded-xl backdrop-blur shadow-2xl p-2 flex flex-col gap-1">
-        {{ range .AllTranslations }}
-          <a href="{{ .RelPermalink }}" class="flex items-center bf-icon-color-hover px-3 py-1">
-            <span class="text-sm font-sm" title="{{ .Title }}">
-              {{ .Language.Params.displayName | emojify }}
+        {{ range $sites }}
+          {{ $lang := .Language.Lang }}
+          {{ $target := "" }}
+          {{ range $all }}
+            {{ if eq .Language.Lang $lang }}
+              {{ $target = .RelPermalink }}
+            {{ end }}
+          {{ end }}
+          {{ if not $target }}
+            {{ range hugo.Sites.Default.Home.AllTranslations }}
+              {{ if eq .Language.Lang $lang }}
+                {{ $target = .RelPermalink }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          {{ $isCurrent := eq $lang $current }}
+          <a
+            href="{{ $target | default site.Home.RelPermalink }}"
+            hreflang="{{ .Language.Locale | default $lang }}"
+            lang="{{ .Language.Locale | default $lang }}"
+            {{ if $isCurrent }}aria-current="true"{{ end }}
+            class="flex items-center justify-between gap-3 bf-icon-color-hover px-3 py-1{{ if $isCurrent }} font-semibold text-primary-500{{ end }}">
+            <span class="text-sm">
+              {{ .Language.Params.displayName | default .Language.Label | emojify }}
             </span>
+            {{ if $isCurrent }}
+              <span class="text-[10px] leading-none opacity-70" aria-hidden="true">●</span>
+            {{ end }}
           </a>
         {{ end }}
       </li>
     </ul>
   </div>
-{{ end }}
+{{- end -}}

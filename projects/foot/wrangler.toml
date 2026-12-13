@@ -1,0 +1,16 @@
+# Cloudflare Worker for the footer visitor API.
+#   npx wrangler deploy
+#
+# Replace the route with your own zone; the blog points at it through
+# [params.footApi] whour = "https://<your-host>/whour".
+
+name = "foot-api"
+main = "src/whour.worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+MASK_IP = "true"
+
+# [[routes]]
+# pattern = "capi.example.com/whour"
+# zone_name = "example.com"

@@ -1,25 +1,34 @@
-<span>
-  {{ $id := "null" }}
-  {{ if eq .Kind "taxonomy" }}
-    {{ $id = delimit (slice "views_taxonomy_" .Page.Data.Plural) "" }}
-  {{ else if eq .Kind "term" }}
-    {{ $id = delimit (slice "views_term_" .Page.Data.Term) "" }}
-  {{ else }}
-    {{ $translations := .AllTranslations }}
-    {{ with .File }}
-      {{ $path := .Path }}
-      {{ range $translations }}
-        {{ $lang := print "." .Lang ".md" }}
-        {{ $path = replace $path $lang ".md" }}
-      {{ end }}
-      {{ $id = delimit (slice "views_" $path) "" }}
-    {{ end }}
-  {{ end }}
-  <span
-    id="{{ $id }}"
-    class="animate-pulse inline-block text-transparent max-h-3 rounded-full -mt-[2px] align-middle bg-neutral-300 dark:bg-neutral-400"
-    title="views"
-    >loading</span
-  >
+{{- /*
+  View counter placeholder.
+
+  Emits the exact URL paths to look up (this page plus every translation, so the
+  two language trees are summed) instead of an id that the client had to parse
+  back into a path. assets/js/umami.js (source: projects/foot/src/umami.js)
+  fills it in.
+
+  When Umami is not configured (missing share id) a plain dash is rendered: no
+  skeleton, because nothing will ever fill it.
+*/ -}}
+{{- $u := site.Params.umamiStats | default dict -}}
+{{- $statsOn := and ($u.enable | default false) (ne ($u.shareId | default "") "") -}}
+<span class="inline-flex items-center gap-1 align-middle">
+  {{- if $statsOn -}}
+    {{- $paths := slice -}}
+    {{- range .AllTranslations -}}
+      {{- $paths = $paths | append .RelPermalink -}}
+    {{- end -}}
+    {{- if not $paths -}}
+      {{- $paths = slice .RelPermalink -}}
+    {{- end -}}
+    <span
+      class="animate-pulse inline-block text-transparent max-h-3 rounded-full align-middle select-none bg-neutral-300 dark:bg-neutral-400"
+      data-views="{{ $paths | jsonify }}"
+      data-state=""
+      title="views"
+      >loading</span
+    >
+  {{- else -}}
+    <span class="align-middle text-neutral-400" title="views">—</span>
+  {{- end -}}
   <span class="inline-block align-text-bottom">{{ partial "icon.html" "eye" }}</span>
 </span>
